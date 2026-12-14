@@ -1,5 +1,93 @@
 // script.js
 document.addEventListener('DOMContentLoaded', () => {
+
+    // Reveal page content as it enters the viewport and respect motion preferences.
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const header = document.querySelector('header');
+    const revealSelectors = [
+        '.hero-text h1',
+        '.hero-text p',
+        '.hero-buttons',
+        '.hero-image',
+        '.page-hero-copy > h1',
+        '.page-hero-copy > p',
+        '.page-hero-actions',
+        '.page-hero-tags',
+        '.page-hero-art',
+        '.hero > .container > h1',
+        '.hero > .container > p',
+        '.hero > .container > img',
+        '.section-title',
+        '.product-tools',
+        '.grid-3 > .card',
+        '.grid-3 > div:not(.card)',
+        '.grid-2 > .card',
+        '.grid-2 > div',
+        '.product-grid > .product-card',
+        '.stat-item',
+        '.footer-col',
+        '.footer-bottom'
+    ].join(', ');
+    const revealItems = document.querySelectorAll(revealSelectors);
+    let revealObserver;
+
+    if (!prefersReducedMotion) {
+        document.body.classList.add('motion-ready');
+
+        document.querySelectorAll('.grid-3, .grid-2, .product-grid, .footer-grid').forEach(group => {
+            Array.from(group.children).forEach((item, index) => {
+                item.style.setProperty('--motion-delay', `${Math.min(index * 90, 450)}ms`);
+            });
+        });
+
+        revealItems.forEach(item => item.setAttribute('data-motion', 'reveal'));
+
+        if ('IntersectionObserver' in window) {
+            revealObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+            revealItems.forEach(item => revealObserver.observe(item));
+        } else {
+            revealItems.forEach(item => item.classList.add('is-visible'));
+        }
+    }
+
+    let scrollUpdatePending = false;
+    const updateScrollState = () => {
+        if (scrollUpdatePending) return;
+        scrollUpdatePending = true;
+
+        window.requestAnimationFrame(() => {
+            scrollUpdatePending = false;
+            const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollProgress = scrollableHeight > 0
+                ? Math.min((window.scrollY / scrollableHeight) * 100, 100)
+                : 0;
+
+            if (revealObserver) {
+                revealItems.forEach(item => {
+                    if (!item.classList.contains('is-visible') && item.getBoundingClientRect().bottom < 0) {
+                        item.classList.add('is-visible');
+                        revealObserver.unobserve(item);
+                    }
+                });
+            }
+
+            if (header) {
+                header.classList.toggle('is-scrolled', window.scrollY > 16);
+                header.style.setProperty('--scroll-progress', `${scrollProgress}%`);
+            }
+        });
+    };
+
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    updateScrollState();
     
     // 1. Menú Hamburguesa Móvil
     const menuToggle = document.getElementById('menu-toggle');
@@ -30,6 +118,85 @@ document.addEventListener('DOMContentLoaded', () => {
             link.classList.add('active');
         }
     });
+
+    // Product catalog search, category filters, and accessible quick view.
+    const productGrid = document.querySelector('.product-grid');
+
+    if (productGrid) {
+        const productCards = Array.from(productGrid.querySelectorAll('.product-card'));
+        const searchInput = document.getElementById('product-search');
+        const filterButtons = document.querySelectorAll('.product-filter');
+        const resultsMessage = document.getElementById('product-results');
+        const emptyState = document.getElementById('product-empty-state');
+        const productDialog = document.getElementById('product-dialog');
+        const dialogImage = productDialog.querySelector('.product-dialog-image');
+        const dialogTitle = document.getElementById('product-dialog-title');
+        const dialogClose = productDialog.querySelector('.product-dialog-close');
+        let selectedCategory = 'all';
+
+        const normalizeSearchText = value => value
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .trim();
+
+        const updateProductList = () => {
+            const query = normalizeSearchText(searchInput.value);
+            let visibleCount = 0;
+
+            productCards.forEach(card => {
+                const categoryMatches = selectedCategory === 'all' || card.dataset.category === selectedCategory;
+                const searchableText = normalizeSearchText(`${card.querySelector('h3').textContent} ${card.querySelector('img').alt}`);
+                const matches = categoryMatches && searchableText.includes(query);
+
+                card.hidden = !matches;
+                if (matches) {
+                    card.classList.add('is-visible');
+                    visibleCount += 1;
+                }
+            });
+
+            resultsMessage.textContent = `Mostrando ${visibleCount} de ${productCards.length} productos`;
+            emptyState.hidden = visibleCount > 0;
+        };
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                selectedCategory = button.dataset.category;
+                filterButtons.forEach(filter => {
+                    const isSelected = filter === button;
+                    filter.classList.toggle('is-active', isSelected);
+                    filter.setAttribute('aria-pressed', String(isSelected));
+                });
+                updateProductList();
+            });
+        });
+
+        searchInput.addEventListener('input', updateProductList);
+        resultsMessage.textContent = `Mostrando ${productCards.length} productos`;
+
+        productCards.forEach(card => {
+            card.querySelector('.product-preview').addEventListener('click', () => {
+                const image = card.querySelector('img');
+                dialogTitle.textContent = card.querySelector('h3').textContent;
+                dialogImage.src = image.src;
+                dialogImage.alt = image.alt;
+                productDialog.showModal();
+            });
+        });
+
+        dialogClose.addEventListener('click', () => productDialog.close());
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && productDialog.open) {
+                productDialog.close();
+            }
+        });
+        productDialog.addEventListener('click', event => {
+            if (event.target === productDialog) {
+                productDialog.close();
+            }
+        });
+    }
 
     // 3. Acordeón de Preguntas Frecuentes (FAQ)
     const faqQuestions = document.querySelectorAll('.faq-question');

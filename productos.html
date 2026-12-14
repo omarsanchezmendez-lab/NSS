@@ -37,49 +37,114 @@
         </div>
     </header>
 
-    <section class="hero" style="padding: 4rem 0; text-align: center;">
-        <div class="container">
-            <h1>Catálogo de Productos</h1>
-            <p>Encuentra el equipo y los componentes que necesitas para tu infraestructura tecnológica.</p>
+    <section class="hero page-hero page-hero-products">
+        <div class="container page-hero-layout">
+            <div class="page-hero-copy">
+                <span class="page-hero-kicker"><i class="fas fa-cubes" aria-hidden="true"></i> Catálogo NSS</span>
+                <h1>Catálogo de Productos</h1>
+                <p>Encuentra el equipo y los componentes que necesitas para tu infraestructura tecnológica.</p>
+                <div class="page-hero-actions">
+                    <a class="btn btn-primary" href="#catalogo-productos">Ver catálogo <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    <span class="product-hero-total"><strong>08</strong> productos</span>
+                </div>
+                <div class="page-hero-tags" aria-label="Categorías de productos">
+                    <span>Almacenamiento</span>
+                    <span>Cómputo</span>
+                    <span>Componentes</span>
+                    <span>Periféricos</span>
+                </div>
+            </div>
+            <div class="page-hero-art product-hero-art" role="group" aria-label="Selección de productos del catálogo">
+                <a class="product-hero-main" href="#product-desktop">
+                    <img src="https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&w=800&q=80" alt="">
+                    <span class="product-hero-label"><small>DESTACADO</small><strong>Computadora escritorio</strong></span>
+                </a>
+                <a class="product-hero-card product-hero-usb" href="#product-usb">
+                    <img src="https://images.unsplash.com/photo-1587145820098-23e484e69816?auto=format&fit=crop&w=800&q=80" alt="">
+                    <span>Memoria USB</span>
+                </a>
+                <a class="product-hero-card product-hero-headphones" href="#product-headphones">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="">
+                    <span>Audífonos</span>
+                </a>
+                <span class="product-hero-orbit" aria-hidden="true"></span>
+            </div>
         </div>
     </section>
 
-    <main class="section container">
+    <main class="section container" id="catalogo-productos">
+        <div class="product-tools">
+            <label class="product-search-label" for="product-search">Buscar en el catálogo</label>
+            <div class="product-search">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input id="product-search" type="search" placeholder="Escribe el nombre de un producto" autocomplete="off">
+            </div>
+            <div class="product-filters" role="group" aria-label="Filtrar productos por categoría">
+                <button type="button" class="product-filter is-active" data-category="all" aria-pressed="true">Todos</button>
+                <button type="button" class="product-filter" data-category="storage" aria-pressed="false">Almacenamiento</button>
+                <button type="button" class="product-filter" data-category="computing" aria-pressed="false">Cómputo</button>
+                <button type="button" class="product-filter" data-category="components" aria-pressed="false">Componentes</button>
+                <button type="button" class="product-filter" data-category="peripherals" aria-pressed="false">Periféricos</button>
+            </div>
+            <p class="product-results" id="product-results" role="status" aria-live="polite"></p>
+        </div>
         <div class="product-grid">
-            <article class="card product-card">
+            <article class="card product-card" id="product-microsd" data-category="storage">
                 <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/2015_Karta_microSD_z_adapterem_SD.jpg/960px-2015_Karta_microSD_z_adapterem_SD.jpg" alt="Tarjeta Micro SD junto a su adaptador SD">
                 <p class="product-image-credit"><a href="https://commons.wikimedia.org/wiki/File:2015_Karta_microSD_z_adapterem_SD.jpg" target="_blank" rel="noopener noreferrer">Imagen: Jacek Halicki / Wikimedia Commons (CC BY-SA 4.0)</a></p>
                 <h3>Adaptadores Micro SD</h3>
+                <button type="button" class="product-preview" aria-label="Vista rápida de Adaptadores Micro SD" aria-haspopup="dialog"><i class="fas fa-expand-alt" aria-hidden="true"></i> Vista rápida</button>
             </article>
-            <article class="card product-card">
+            <article class="card product-card" id="product-usb" data-category="storage">
                 <img src="https://images.unsplash.com/photo-1587145820098-23e484e69816?auto=format&fit=crop&w=800&q=80" alt="Memoria USB portátil">
                 <h3>Memoria USB</h3>
+                <button type="button" class="product-preview" aria-label="Vista rápida de Memoria USB" aria-haspopup="dialog"><i class="fas fa-expand-alt" aria-hidden="true"></i> Vista rápida</button>
             </article>
-            <article class="card product-card">
+            <article class="card product-card" id="product-desktop" data-category="computing">
                 <img src="https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&w=800&q=80" alt="Computadora de escritorio con monitor y teclado">
                 <h3>Computadora escritorio</h3>
+                <button type="button" class="product-preview" aria-label="Vista rápida de Computadora escritorio" aria-haspopup="dialog"><i class="fas fa-expand-alt" aria-hidden="true"></i> Vista rápida</button>
             </article>
-            <article class="card product-card">
+            <article class="card product-card" id="product-laptop" data-category="computing">
                 <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80" alt="Laptop">
                 <h3>Laptop</h3>
+                <button type="button" class="product-preview" aria-label="Vista rápida de Laptop" aria-haspopup="dialog"><i class="fas fa-expand-alt" aria-hidden="true"></i> Vista rápida</button>
             </article>
-            <article class="card product-card">
+            <article class="card product-card" id="product-printer" data-category="peripherals">
                 <img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=800&q=80" alt="Impresora EPSON">
                 <h3>Impresora EPSON</h3>
+                <button type="button" class="product-preview" aria-label="Vista rápida de Impresora EPSON" aria-haspopup="dialog"><i class="fas fa-expand-alt" aria-hidden="true"></i> Vista rápida</button>
             </article>
-            <article class="card product-card">
+            <article class="card product-card" id="product-amd" data-category="components">
                 <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80" alt="Procesador AMD para computadora">
                 <h3>Procesador AMD</h3>
+                <button type="button" class="product-preview" aria-label="Vista rápida de Procesador AMD" aria-haspopup="dialog"><i class="fas fa-expand-alt" aria-hidden="true"></i> Vista rápida</button>
             </article>
-            <article class="card product-card">
+            <article class="card product-card" id="product-case" data-category="components">
                 <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80" alt="Gabinete para PC">
                 <h3>Gabinete PC</h3>
+                <button type="button" class="product-preview" aria-label="Vista rápida de Gabinete PC" aria-haspopup="dialog"><i class="fas fa-expand-alt" aria-hidden="true"></i> Vista rápida</button>
             </article>
-            <article class="card product-card">
+            <article class="card product-card" id="product-headphones" data-category="peripherals">
                 <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="Audífonos">
                 <h3>Audífonos</h3>
+                <button type="button" class="product-preview" aria-label="Vista rápida de Audífonos" aria-haspopup="dialog"><i class="fas fa-expand-alt" aria-hidden="true"></i> Vista rápida</button>
             </article>
         </div>
+        <p class="product-empty-state" id="product-empty-state" hidden>No hay productos que coincidan con la búsqueda.</p>
+        <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+            <div class="product-dialog-header">
+                <p>Vista rápida</p>
+                <button type="button" class="product-dialog-close" aria-label="Cerrar vista rápida"><i class="fas fa-times" aria-hidden="true"></i></button>
+            </div>
+            <div class="product-dialog-content">
+                <img class="product-dialog-image" src="" alt="">
+                <div>
+                    <h2 id="product-dialog-title"></h2>
+                    <a href="contacto.html" class="btn btn-primary">Solicitar información</a>
+                </div>
+            </div>
+        </dialog>
     </main>
 
     <footer>
@@ -96,6 +161,7 @@
                         <li><a href="servicios.html">Servicios</a></li>
                         <li><a href="nosotros.html">Nosotros</a></li>
                         <li><a href="productos.html">Productos</a></li>
+                        <li><a href="aviso-privacidad.html">Aviso de privacidad</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
